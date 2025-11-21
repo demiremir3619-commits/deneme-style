@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style
+    xmlns="http://purl.org/net/xbiblio/csl"
+    version="1.0.1"
+    class="in-text"
+    default-locale="en-US"
+    demote-non-dropping-particle="never">
+
+  <info>
+    <title>Journal of Food Science (custom APA-like, DOI URL)</title>
+    <title-short>J Food Sci custom</title-short>
+    <id>http://www.zotero.org/styles/journal-of-food-science-custom</id>
+    <link href="http://www.zotero.org/styles/journal-of-food-science-custom" rel="self"/>
+    <author>
+      <name>Custom style generated via ChatGPT</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="food-science"/>
+    <updated>2025-11-21T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- MACROS -->
+
+  <!-- Authors -->
+  <macro name="author">
+    <names variable="author">
+      <name
+        form="long"
+        name-as-sort-order="last"
+        initialize-with=". "
+        delimiter=", "
+        and="symbol"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- Editors (for books / chapters) -->
+  <macro name="editor">
+    <names variable="editor">
+      <name
+        form="long"
+        name-as-sort-order="last"
+        initialize-with=". "
+        delimiter=", "
+        and="symbol"/>
+      <label prefix=" (" suffix=")" form="short" strip-periods="true"/>
+    </names>
+  </macro>
+
+  <!-- Year -->
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <!-- Title: sentence case, not italic -->
+  <macro name="title">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper paper-conference" match="any">
+        <text variable="title" text-case="sentence"/>
+      </if>
+      <else>
+        <text variable="title" text-case="sentence" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- Container title (journal / book) -->
+  <macro name="container-title">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper paper-conference chapter" match="any">
+        <group>
+          <text variable="container-title" font-style="italic"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- Volume, issue, pages -->
+  <macro name="volume-issue-pages">
+    <group delimiter=", ">
+      <group>
+        <text variable="volume" font-style="italic"/>
+        <text variable="issue" prefix="(" suffix=")"/>
+      </group>
+      <text variable="page"/>
+    </group>
+  </macro>
+
+  <!-- Publisher info -->
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <!-- DOI / URL macro (DOI as URL, style A1) -->
+  <macro name="doi-url">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <text variable="URL"/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- CITATION LAYOUT -->
+  <citation collapse="year" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="true">
+    <sort>
+      <key macro="author"/>
+      <key macro="year"/>
+      <key variable="title"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=" ">
+        <names variable="author">
+          <name form="short" and="symbol" delimiter=", "/>
+          <substitute>
+            <names variable="editor"/>
+            <text variable="title"/>
+          </substitute>
+        </names>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+        <group>
+          <text variable="locator" prefix=", "/>
+        </group>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- BIBLIOGRAPHY LAYOUT -->
+  <bibliography
+      hanging-indent="true"
+      second-field-align="flush"
+      entry-spacing="0"
+      line-spacing="1">
+
+    <sort>
+      <key macro="author"/>
+      <key macro="year"/>
+      <key variable="title"/>
+    </sort>
+
+    <layout suffix=".">
+      <choose>
+
+        <!-- Journal articles -->
+        <if type="article-journal article-magazine article-newspaper paper-conference" match="any">
+          <group delimiter=". ">
+            <group delimiter=", ">
+              <text macro="author"/>
+              <text macro="year" prefix="(" suffix=")"/>
+            </group>
+            <text macro="title"/>
+            <group delimiter=", ">
+              <text macro="container-title"/>
+              <text macro="volume-issue-pages"/>
+            </group>
+            <text macro="doi-url"/>
+          </group>
+        </if>
+
+        <!-- Book chapter -->
+        <else-if type="chapter" match="any">
+          <group delimiter=". ">
+            <group delimiter=", ">
+              <text macro="author"/>
+              <text macro="year" prefix="(" suffix=")"/>
+            </group>
+            <text macro="title"/>
+            <group delimiter=" ">
+              <text term="in" text-case="capitalize-first" suffix=":"/>
+              <group delimiter=". ">
+                <names variable="editor">
+                  <name
+                    form="long"
+                    name-as-sort-order="last"
+                    initialize-with=". "
+                    delimiter=", "
+                    and="symbol"/>
+                  <label form="short" prefix=" (" suffix=")" strip-periods="true"/>
+                </names>
+                <text variable="container-title" font-style="italic"/>
+              </group>
+            </group>
+            <group delimiter=", ">
+              <text variable="page" prefix="pp. "/>
+              <text macro="publisher"/>
+            </group>
+            <text macro="doi-url"/>
+          </group>
+        </else-if>
+
+        <!-- Books -->
+        <else-if type="book" match="any">
+          <group delimiter=". ">
+            <group delimiter=", ">
+              <text macro="author"/>
+              <text macro="year" prefix="(" suffix=")"/>
+            </group>
+            <text macro="title"/>
+            <text macro="publisher"/>
+            <text macro="doi-url"/>
+          </group>
+        </else-if>
+
+        <!-- Reports / theses / others -->
+        <else>
+          <group delimiter=". ">
+            <group delimiter=", ">
+              <text macro="author"/>
+              <text macro="year" prefix="(" suffix=")"/>
+            </group>
+            <text macro="title"/>
+            <text macro="container-title"/>
+            <text macro="publisher"/>
+            <text macro="doi-url"/>
+          </group>
+        </else>
+
+      </choose>
+    </layout>
+  </bibliography>
+</style>
